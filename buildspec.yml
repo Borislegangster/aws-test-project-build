@@ -1,0 +1,30 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.8 # Specify the Python version
+    commands:
+      - echo Installing dependencies...
+      - pip install -r requirements.txt
+  pre_build:
+    commands:
+      - echo start pre_build and end it
+  build:
+    commands:
+      - echo Running unit tests with pytest...
+      - pytest --junitxml=reports/results.xml --tb=short # Generate JUnit XML report
+  post_build:
+    commands:
+      - echo Build completed successfully on `date`
+
+artifacts:
+  files:
+    - "**/*"
+  base-directory: . # Specify the directory where reports(artifacts) are stored
+reports:
+  pytest_reports:
+    files:
+      - reports/results.xml
+    discard-paths: yes
+    
